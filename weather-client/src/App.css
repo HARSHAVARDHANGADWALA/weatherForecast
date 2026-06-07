@@ -1,0 +1,605 @@
+/* ─── 1. GLOBAL RESETS & BASE LAYOUTS ─── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-color: #071422; /* Clear fallback base color */
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+.app {
+  min-height: 100vh;
+  width: 100vw;
+  margin: 0 !important;
+  padding: 2rem;
+  box-sizing: border-box;
+  
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  transition: background-image 0.8s ease-in-out;
+  
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── 2. DYNAMIC WEATHER BACKGROUND WALLPAPERS ─── */
+
+/* Sunny / Clear Morning (Darkened the overlay sunglasses mask significantly for top tier text readability) */
+.bg-sunny-morning {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.55)), 
+                    url('https://images.unsplash.com/photo-1541119638723-c51cbe2262aa?auto=format&fit=crop&w=1920&q=80');
+}
+
+.bg-night {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.5)), 
+                    url('https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?auto=format&fit=crop&w=1920&q=80');
+}
+
+.bg-cloudy {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.35)), 
+                    url('https://images.unsplash.com/photo-1534088568595-a066f410bcda?auto=format&fit=crop&w=1920&q=80');
+}
+
+.bg-rainy {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.45)), 
+                    url('https://images.unsplash.com/photo-1534274988757-a27bf1fdf3c7?auto=format&fit=crop&w=1920&q=80');
+}
+
+.bg-thunderstorm {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), 
+                    url('https://images.unsplash.com/photo-1605721911519-3dfeb3be25e7?auto=format&fit=crop&w=1920&q=80');
+}
+
+.bg-default {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.45)), 
+                    url('https://images.unsplash.com/photo-1541119638723-c51cbe2262aa?auto=format&fit=crop&w=1920&q=80');
+}
+
+/* ─── 3. HEADER & CONTROLS LAYOUT ─── */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.75rem;
+}
+
+.mobile-menu {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.menu-icon {
+  display: inline-flex;
+  border: none;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  padding: 0.85rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.menu-icon:hover {
+  transform: scale(1.05);
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1rem 1.25rem;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(20px);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.logo svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.logo h2 {
+  font-size: 1.1rem;
+}
+
+.search-container {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.search-box {
+  width: min(900px, 100%);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(24px);
+}
+
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+  padding: 0.8rem;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.search-icon {
+  opacity: 0.9;
+}
+
+.search-box input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #f8fbff;
+  outline: none;
+  font-size: 1rem;
+}
+
+.search-box input::placeholder {
+  color: rgba(248, 251, 255, 0.7);
+}
+
+/* ─── 4. CRYSTAL CLEAR GLASS GLASSMORPHISM PANEL ─── */
+.glass {
+  position: relative;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(30px) saturate(160%);
+  -webkit-backdrop-filter: blur(30px) saturate(160%);
+  padding: 1.75rem;
+  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.28s ease;
+  overflow: hidden;
+}
+
+.glass:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.glass::before {
+  content: "";
+  position: absolute;
+  left: -10%;
+  top: -30%;
+  width: 120%;
+  height: 60%;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.01));
+  transform: rotate(-18deg);
+  filter: blur(8px);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+  padding: 1px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.glass-sm {
+  /* Removed dark tint, replaced with highly translucent frosted white base */
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+  border-radius: 16px;
+  /* Premium crisp thin edge line */
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(25px) saturate(140%);
+  -webkit-backdrop-filter: blur(25px) saturate(140%);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+/* ─── 5. CURRENT WEATHER SUB-MODULES ─── */
+.current-weather-panel {
+  display: flex;
+  gap: 50px;
+  margin-bottom: 1.75rem;
+  flex-direction: column;
+}
+
+.weather-meta-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.current-weather-main {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 3rem;
+  width: 100%;
+  position: relative; 
+}
+
+.current-weather-content {
+  display: flex;
+  align-items: center;
+  padding: 5%;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+  flex: 1 1 400px;
+  min-width: 280px;
+  box-sizing: border-box;
+}
+
+.weather-temp {
+  display: flex;
+  flex-direction: column;
+}
+
+.weather-temp h1 {
+  font-size: 90px;
+  line-height: 0.9;
+  font-weight: 800;
+  transform: scale(1.1, 1.2);
+  transform-origin: center;
+}
+
+.weather-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+.current-weather-stats {
+  padding: 20px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  flex: 1 1 400px;
+  min-width: 280px;
+  box-sizing: border-box;
+}
+
+.status-icon {
+  width: 110px;
+  height: 110px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+  border-radius: 22px;
+  border: 1px solid rgba(255,255,255,0.12);
+  backdrop-filter: blur(12px) saturate(120%);
+}
+
+.weather-text h2 {
+  padding-top: 10px;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.weather-note {
+  padding: 10px;
+  margin-top: 10px;
+  background: rgba(12, 33, 56, 0.6); /* Tinted wrapper background so advice text pops instantly */
+  border-radius: 50px;
+  border: 1px solid rgba(255,255,255,0.12);
+  backdrop-filter: blur(14px) saturate(130%);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  font-weight: 500;
+}
+
+.current-weather-divider {
+  width: 1px;
+  background: rgba(255, 255, 255, 0.15);
+  position: absolute;
+  top: 15%;
+  bottom: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* ─── 6. INDIVIDUAL CARD SPECIFICS ─── */
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.2rem;
+  min-height: 150px;
+  /* Matches the fresh, light crystal glass texture */
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  max-width: 320px;
+  box-sizing: border-box;
+}
+
+.stat-card svg {
+  font-size: 1.25rem;
+  color: #bde7ff;
+}
+
+.stat-card h2 {
+  font-size: 1.6rem;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.stat-card span {
+  margin-left: 0.35rem;
+  color: rgba(248, 251, 255, 0.8);
+  font-size: 0.9rem;
+}
+
+.weekly-forecast {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.forecast-day {
+  display: grid;
+  justify-items: center;
+  gap: 0.8rem;
+  padding: 1rem;
+  /* Clean, light glass texture instead of the heavy box background */
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  text-align: center;
+}
+
+.forecast-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+.forecast-day h4 {
+  font-size: 1rem;
+  margin-top: 0.3rem;
+  font-weight: 700;
+}
+
+
+/*hover effects for stat cards and forecast days to add interactivity and visual feedback*/
+.stat-card:hover, .forecast-day:hover {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.04));
+  border-color: rgba(255, 255, 255, 0.25);
+  transform: scale(1.02);
+  transition: all 0.2s ease-in-out;
+}
+
+/* ─── 7. CHART STYLING BLOCK ─── */
+.chart-panel {
+  padding: 1.75rem;
+}
+
+.chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.chart-header h2 {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.unit-toggle {
+  display: inline-flex;
+  gap: 0.5rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  padding: 0.35rem;
+}
+
+.unit-toggle button {
+  border: none;
+  background: transparent;
+  color: #f8fbff;
+  padding: 0.55rem 0.95rem;
+  border-radius: 999px;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.unit-toggle button.active {
+  background: rgba(255, 255, 255, 0.24);
+  opacity: 1;
+}
+
+.chart-preview {
+  position: relative;
+}
+
+.hour-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.7rem;
+  margin-top: 1.5rem;
+}
+
+/* ─── 8. SUGGESTIONS DROPDOWN GLASS DROPDOWN PANEL ─── */
+.suggestions-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: rgba(10, 25, 47, 0.95) !important;
+  backdrop-filter: blur(16px) saturate(120%);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  margin-top: 8px;
+  padding: 6px 0;
+  list-style: none;
+  z-index: 9999;
+  max-height: 250px;
+  overflow-y: auto;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+.suggestions-dropdown::-webkit-scrollbar {
+  width: 6px;
+}
+.suggestions-dropdown::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+
+.suggestion-item {
+  padding: 12px 16px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  color: #f8fbff;
+  text-align: left;
+  transition: background 0.2s ease;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.suggestion-item:last-child {
+  border-bottom: none;
+}
+
+.suggestion-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ─── 9. HIGH VISIBILITY TEXT LEGIBILITY CORRECTIONS ─── */
+.weather-temp h1,
+.weather-meta-location h3,
+.stat-card h2,
+.forecast-day h4,
+.chart-header h2 {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8), 0 1px 4px rgba(0, 0, 0, 0.9); /* Enhanced text shadow outline core mechanics */
+}
+
+.weather-meta p,
+.weather-temp p,
+.stat-card h4,
+.forecast-day h3 {
+  color: #ffffff !important;
+  font-weight: 500 !important;
+  opacity: 1 !important; /* Forces maximum contrast across the layout */
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+}
+.weather-meta p{
+  padding-left: 28px;
+}
+
+/* ─── 10. MEDIA QUERIES RESPONSIVE STRUCTURAL BLOCKS ─── */
+@media (max-width: 1024px) {
+  .top-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .weekly-forecast {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .current-weather-panel {
+    grid-template-columns: 1fr;
+  }
+  .current-weather-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 850px) {
+  .current-weather-divider {
+    display: none; 
+  }
+}
+
+@media (max-width: 720px) {
+  .search-container {
+    justify-content: stretch;
+  }
+  .search-box {
+    width: 100%;
+  }
+  .navbar {
+    display: none;
+    position: relative;
+  }
+  .navbar.open {
+    display: block;
+    position: absolute;
+    left: 1.5rem;
+    right: 1.5rem;
+    top: 72px;
+    z-index: 60;
+  }
+  .weekly-forecast {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .top-bar {
+    gap: 1rem;
+  }
+  .current-weather-stats {
+    grid-template-columns: 1fr;
+  }
+  .hour-row {
+    flex-wrap: wrap;
+  }
+}
